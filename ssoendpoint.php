@@ -134,7 +134,7 @@ if (isset($_GET['fcsid']) && isset($_GET['timestamp'])) {
 	//Redirect to FoxyCart
 	$fcsid = sanitize_text_field($_GET['fcsid']);
 	$timestamp = sanitize_text_field($_GET['timestamp']);
-	$newtimestamp = time() + 3600;
+	$newtimestamp = time() + (int)apply_filters('foxyshop_sso_token_lifetime', 600);
 	$auth_token = sha1($customer_id . '|' . $newtimestamp . '|' . $foxyshop_settings['api_key']);
 	$redirect_complete = 'https://' . $foxyshop_settings['domain'] . '/checkout?fc_auth_token=' . $auth_token . '&fc_customer_id=' . $customer_id . '&timestamp=' . $newtimestamp . '&fcsid=' . $fcsid;
 

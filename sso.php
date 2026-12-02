@@ -220,8 +220,8 @@ function foxyshop_reverse_sso_login() {
 	$current_timestamp = time();
 	$calculated_auth_token = sha1($customer_id . '|' . $timestamp . '|' . $foxyshop_settings['api_key']);
 
-	//Tokens must expire within the hour and can only be used once; logins also require a current API key
-	$max_lifetime = (int)apply_filters('foxyshop_reverse_sso_max_lifetime', 3900);
+	//Tokens expire within 15 minutes (a 10-minute token plus clock skew) and can only be used once; logins also require a current API key
+	$max_lifetime = (int)apply_filters('foxyshop_reverse_sso_max_lifetime', 900);
 	$token_ok = !foxyshop_api_key_is_legacy($foxyshop_settings['api_key']) && ctype_digit($customer_id) && $customer_id !== '0'
 		&& ctype_digit($timestamp) && $timestamp >= $current_timestamp && $timestamp <= $current_timestamp + $max_lifetime
 		&& hash_equals($calculated_auth_token, $auth_token);
